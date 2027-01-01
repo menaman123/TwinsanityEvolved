@@ -407,6 +407,12 @@ u32 Platform::System::InvincibleToExplosions()
     return 0;
 }
 
+// The console runs the executable's own command
+u32 Platform::System::ScriptSetsClockSpeed()
+{
+    return 0;
+}
+
 // The console's loader waits its seconds
 u32 Platform::System::LoadReadsDone()
 {
