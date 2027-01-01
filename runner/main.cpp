@@ -54,6 +54,7 @@
 #include "te_link_ahead.h"
 #include "te_loading.h"
 #include "te_mods.h"
+#include "mod_clock_speed.h"
 #include "te_autopilot.h"
 #include "te_probe.h"
 #include "te_cutscenes.h"
@@ -711,6 +712,12 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[twinsanityevolved] retail image: %s\n", error.c_str());
         if (!region.native) te::startup::ShowError("Crash Twinsanity", error);   // another release's program the map is not for
         return 4;
+    }
+    // a mod's executable with a function of its own the port knows (mod_clock_speed.h: AnTime Agony's time crates)
+    {
+        std::vector<uint32_t> words;
+        if (region.native && te::ReadRetailWords(elf, te::mods::kClockSpeedFunction, te::mods::kClockSpeedWords, words))
+            te::mods::DetectClockSpeedFunction(words);
     }
     // diagnosis (te_math_diag.h, TE_MATH_TRANSFORM_COMPARE / _MICRO): the retail VuTransformPoint (MultiplyMatrixByVector) and
     // VuRotateVector (TransformVector_) words of the PAL executable, for the engine's VU interpreter

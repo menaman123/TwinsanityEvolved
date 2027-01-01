@@ -27,6 +27,7 @@
 #include "game/collision.h"
 #include "game/layout.h"
 #include "game/sound.h"
+#include "platform/system.h"
 
 #include <utility>
 
@@ -259,6 +260,17 @@ void SetPerceptionWeightCommand::Execute(TimeClock*, BehaviourRunner* runner, Be
 
 void AddPerceptionWeightCommand::Execute(TimeClock*, BehaviourRunner* runner, BehaviourLevel*)
 {
+    // TwinsanityEvolved: a mod's executable may make this command a game clock's speed (AnTime Agony's time crates)
+    if (Platform::System::ScriptSetsClockSpeed() != 0)
+    {
+        if (sense < GameClockCount)
+        {
+            g_ClockSpeeds[sense] = weight;
+        }
+
+        return;
+    }
+
     void* perception = NodeOf(runner)->perception;
     if (perception != nullptr)
     {
