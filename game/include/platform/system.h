@@ -107,6 +107,10 @@ u32 SlideSteeringFixed();
 // TwinsanityEvolved: whether an invincible character is spared an explosion (1) or not (0, retail: a hit of 50 or more goes
 // through the invincibility, and the crates' explosions are 100) -- the classic games' Aku Aku, the player's setting. The PS2: 0
 u32 InvincibleToExplosions();
+// TwinsanityEvolved: whether script command 137 sets a game clock's speed (1) or adds to a sense's weight as retail's does (0). The
+// mod AnTime Agony's executable points the command at a function of its own, g_ClockSpeeds[command->sense] = command->weight (its
+// time crates); the platform answers 1 when the executable the disc boots carries that function. The PS2: 0
+u32 ScriptSetsClockSpeed();
 
 // TwinsanityEvolved: a load's reads are in. 1 while the game loads a level behind its loading picture, the platform reading the
 // disc at its device's own speed (disc.speed), and no read the game asked for still in flight: the streaming loader then starts
