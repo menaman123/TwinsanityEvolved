@@ -432,6 +432,8 @@ ps2e_s32 ps2e_system_infinite_lives(void);
 ps2e_s32 ps2e_system_slide_steering_fixed(void);
 // Platform::System::u32 InvincibleToExplosions();
 ps2e_s32 ps2e_system_invincible_to_explosions(void);
+// Platform::System::u32 ScriptSetsClockSpeed();
+ps2e_s32 ps2e_system_script_sets_clock_speed(void);
 // Platform::System::u32 LoadReadsDone();
 ps2e_s32 ps2e_system_load_reads_done(void);
 // Platform::System::u32 CutsceneSkippable(u32 graph);
